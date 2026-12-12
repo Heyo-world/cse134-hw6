@@ -5,6 +5,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/github-release-card.js");
 
   return {
+    pathPrefix: "/cse134-hw6/",
     dir: {
       input: "src",
       includes: "_includes",
