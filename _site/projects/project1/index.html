@@ -1,31 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project 1 | Yitong Lim</title>
-  <link rel="icon" href="/media/favicon.png">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/theme.js" defer></script>
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 1</title>
+  <link rel="stylesheet" href="/cse134-hw6/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
   <header-top>
     <h1>Portfolio</h1>
     <button id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
   </header-top>
   <nav aria-label="Primary Navigation">
-    <a href="/">Home</a>
-    <a href="/about/">About</a>
-    <a href="/projects/">Projects</a>
-    <a href="/contact/">Contact</a>
+    <a href="/cse134-hw6/">Home</a>
+    <a href="/cse134-hw6/about/">About</a>
+    <a href="/cse134-hw6/projects/">Projects</a>
+    <a href="/cse134-hw6/contact/">Contact</a>
   </nav>
 </header>
-  <main id="main-content">
+
+
+  <main>
     <article class="project-detail">
-  <p><a href="/projects/">&larr; Back to all projects</a></p>
+  <p><a href="/cse134-hw6/projects/">&larr; Back to all projects</a></p>
 
   <h2>Project 1</h2>
   <p>Sumary of Project 1</p>
@@ -38,26 +36,37 @@
 
   </div>
 
-  <section aria-labelledby="project-highlights-heading">
-    <h3 id="project-highlights-heading">Project Highlights &amp; Notes</h3>
+  
+  <section aria-labelledby="release-heading">
+    <h3 id="release-heading">Latest GitHub Release</h3>
     <p>
-      Placeholder project detail text.
+      Live release information for <code>Heyo-world/cse134-hw6</code> when available.
     </p>
-    <ul>
-      <li><strong>Repo link:</strong></li>
-      <li><strong>Date of Project:</strong> 11 Dec 2026</li>
-    </ul>
+
+    <github-release-card repo="Heyo-world/cse134-hw6" detail="summary">
+      <p>
+        Fallback content: view releases for
+        <a href="https://github.com/Heyo-world/cse134-hw6/releases">Heyo-world/cse134-hw6 on GitHub</a>.
+      </p>
+    </github-release-card>
+
+    <noscript>
+      <p>
+        Enable JavaScript to load dynamic release details, or
+        <a href="https://github.com/Heyo-world/cse134-hw6/releases">view releases on GitHub</a>.
+      </p>
+    </noscript>
   </section>
+  
 </article>
 
 
+
   </main>
-  <footer class="site-footer">
-  <p>&copy; 2026 Yi Tong "Tia" Lim &middot; Computer Science &amp; Engineering, UC San Diego</p>
-  <nav aria-label="Social Links">
-    <a href="https://github.com/Heyo-world">GitHub</a>
-    <a href="/contact/">Contact</a>
-  </nav>
-</footer>
+
+  <script src="/cse134-hw6/theme.js"></script>
+  
+    <script type="module" src="/cse134-hw6/github-release-card.js"></script>
+  
 </body>
 </html>

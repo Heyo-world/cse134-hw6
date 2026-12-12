@@ -15,7 +15,7 @@ permalink: /projects/
     {% if project.data.stack %}
       <p><small>Stack: {{ project.data.stack }}</small></p>
     {% endif %}
-    <p><a href="{{ project.url }}">View project details &rarr;</a></p>
+    <p><a href="{{ project.url | url}}">View project details &rarr;</a></p>
   </project-card>
 </section>
 {% else %}

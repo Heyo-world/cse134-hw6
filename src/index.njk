@@ -22,7 +22,7 @@ permalink: /index.html
     <h2>Featured Projects</h2>
     {% for project in collections.projects %}
     <article>
-        <h3><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+        <h3><a href="{{ project.url | url }}">{{ project.data.title }}</a></h3>
         <p>{{ project.data.summary }}</p>
     </article>
     {% else %}

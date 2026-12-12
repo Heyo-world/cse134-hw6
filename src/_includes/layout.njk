@@ -1,39 +1,24 @@
 ---
 script: /github-release-card.js
 ---
-<article class="project-detail">
-  <p><a href="/projects/">&larr; Back to all projects</a></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title | default("Portfolio") }}</title>
+  <link rel="stylesheet" href="{{ '/style.css' | url }}" />
+</head>
+<body>
+  {% include "nav.njk" %}
 
-  <h2>{{ title }}</h2>
-  <p>{{ summary }}</p>
-  {% if stack %}
-    <p><strong>Stack:</strong> {{ stack }}</p>
-  {% endif %}
-
-  <div class="project-body">
+  <main>
     {{ content | safe }}
-  </div>
+  </main>
 
-  {% if repo %}
-  <section aria-labelledby="release-heading">
-    <h3 id="release-heading">Latest GitHub Release</h3>
-    <p>
-      Live release information for <code>{{ repo }}</code> when available.
-    </p>
-
-    <github-release-card repo="{{ repo }}" detail="summary">
-      <p>
-        Fallback content: view releases for
-        <a href="https://github.com/{{ repo }}/releases">{{ repo }} on GitHub</a>.
-      </p>
-    </github-release-card>
-
-    <noscript>
-      <p>
-        Enable JavaScript to load dynamic release details, or
-        <a href="https://github.com/{{ repo }}/releases">view releases on GitHub</a>.
-      </p>
-    </noscript>
-  </section>
+  <script src="{{ '/theme.js' | url }}"></script>
+  {% if script %}
+    <script type="module" src="{{ script | url }}"></script>
   {% endif %}
-</article>
+</body>
+</html>

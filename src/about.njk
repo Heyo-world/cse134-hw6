@@ -27,20 +27,5 @@ permalink: /about.html
     <p>Details regarding internship experience 1.</p>
 </article>
 
-<section>
-    <h3>Custom element #2</h3>
-    <!-- The tag itself represents the custom element -->
-    <hello-world-logger></hello-world-logger>
-</section>
-
-<script>
-    class HelloWorldLogger extends HTMLElement {
-        connectedCallback() {
-            // Prints "Hello World!" to the console without altering the DOM
-            console.log("Hello World!");
-        }
-    }
-    customElements.define('hello-world-logger', HelloWorldLogger);
-</script>
 
 <noscript>Your browser does not support JavaScript</noscript>
