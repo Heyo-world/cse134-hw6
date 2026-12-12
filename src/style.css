@@ -83,12 +83,17 @@ button{
   padding: 4px;
 }
 
+a {
+  color: var(--link-color);
+}
+
 nav ul {
   display: flex;
   flex-direction: row;
   gap: 1.2rem;
   margin: 1rem 0 0 0;
 }
+
 nav a {
   color: var(--accent-color);
   font-weight: 600;
