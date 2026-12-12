@@ -1,4 +1,4 @@
 https://github.com/Heyo-world/cse134-hw6
-http://localhost:8080/
-http://localhost:8080/projects/
-http://localhost:8080/projects/project1/
+https://heyo-world.github.io/cse134-hw6/
+https://heyo-world.github.io/cse134-hw6/projects/
+https://heyo-world.github.io/cse134-hw6/project1/
