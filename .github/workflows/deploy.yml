@@ -17,10 +17,10 @@ jobs:
       - run: npm ci
       - uses: actions/configure-pages@v5
         id: pages
-      - run: npx @11ty/eleventy --output=_sites --pathprefix="${{ steps.pages.outputs.base_path }}"
+      - run: npx @11ty/eleventy --output=_site --pathprefix="${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./_sites # Change to ./_sites/site-name if hosting one subfolder
+          path: ./_site # Change to ./_site/site-name if hosting one subfolder
   deploy:
     needs: build
     runs-on: ubuntu-latest
