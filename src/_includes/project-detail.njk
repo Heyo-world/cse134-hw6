@@ -1,9 +1,9 @@
 ---
 layout: layout.njk
-title: Project Detail
+script: /github-release-card.js
 ---
 <article class="project-detail">
-  <p><a href="/projects/">&larr; Back to all projects</a></p>
+  <p><a href="{{ '/projects/' | url }}">&larr; Back to all projects</a></p>
 
   <h2>{{ title }}</h2>
   <p>{{ summary }}</p>
@@ -15,15 +15,27 @@ title: Project Detail
     {{ content | safe }}
   </div>
 
-  <section aria-labelledby="project-highlights-heading">
-    <h3 id="project-highlights-heading">Project Highlights &amp; Notes</h3>
+  {% if repo %}
+  <section aria-labelledby="release-heading">
+    <h3 id="release-heading">Latest GitHub Release</h3>
     <p>
-      Placeholder project detail text.
+      Live release information for <code>{{ repo }}</code> when available.
     </p>
-    <ul>
-      <li><strong>Repo link:</strong></li>
-      <li><strong>Date of Project:</strong> 11 Dec 2026</li>
-    </ul>
+
+    <github-release-card repo="{{ repo }}" detail="summary">
+      <p>
+        Fallback content: view releases for
+        <a href="https://github.com/{{ repo }}/releases">{{ repo }} on GitHub</a>.
+      </p>
+    </github-release-card>
+
+    <noscript>
+      <p>
+        Enable JavaScript to load dynamic release details, or
+        <a href="https://github.com/{{ repo }}/releases">view releases on GitHub</a>.
+      </p>
+    </noscript>
   </section>
+  {% endif %}
 </article>
 
