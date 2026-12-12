@@ -142,8 +142,8 @@ textarea{
 
 /*Attribute selector*/
 /*Targets links pointing to external domains */
-a[target="_blank"] {
-  color: var(--link-color);
+a{
+  color: var(--link-color, #8485fe);
   font-style: italic;
 }
 /*Combinator 1*/
@@ -195,56 +195,4 @@ footer{
   }
 }
 
-/*  For HW4's form-no-js.html */
-small{
-  color: var(--hint-color);
-  font-style: italic;
-}
 
-input:required, textarea:required {
-  font-weight: bold;
-}
-
-input:user-invalid, textarea:user-invalid{
-  background-color: #e07967;
-}
-
-input:user-valid, textarea:user-valid{
-  background-color: #c9eba2;
-}
-
-/* Portfolio stylesheet: pass theme values to fact-panel */
-fact-panel {
-  --panel-bg: var(--card-color, #154675);
-  --panel-fc: var(--font-color, white);
-  --panel-border: var(--accent-color, #ffa182);
-  --panel-padding: 1rem;
-  --panel-margin: 0.5rem;
-}
-
-[data-theme="light"] fact-panel {
-  --panel-bg: var(--card-color, #80bcf0);
-  --panel-fc: var(--font-color, #083159);
-  --panel-border: var(--accent-color, #dd1111);
-}
-
-/* Component appearance using custom properties + fallbacks */
-fact-panel {
-  display: block;
-  background-color: var(--panel-bg, #154675);
-  color: var(--panel-fc, white);
-  border: 1px solid var(--panel-border, #ffa182);
-  border-radius: 6px;
-  padding: var(--panel-padding, 1rem);
-  margin: var(--panel-margin, 0.5rem);
-}
-
-fact-panel .fact-detail{
-  display: block;
-  margin-block: 0.5rem;
-}
-
-fact-panel .fact-detail[hidden],
-fact-panel .fact-detail:empty {
-  display: none;
-}

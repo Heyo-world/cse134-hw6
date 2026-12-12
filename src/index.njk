@@ -1,0 +1,31 @@
+---
+layout: layout.njk
+title: Home - Portfolio
+permalink: /index.html
+---
+
+<section>
+    <h2>Welcome!</h2>
+    <picture>
+        <source media="(min-width:465px)" srcset="media/generic_icon.png">
+        <img src="media/generic_icon_small.jpg" alt="Generic person icon" width="200" height="200">
+    </picture>
+    <p>I am a Computer Engineering student always seeking to build <strong>robust</strong> and <em>user-centered</em> systems that last.</p>
+    <ol>
+        <li>Data Structures & Algorithms</li>
+        <li>Software Engineering</li>
+        <li>Computer Architecture</li>
+    </ol>
+</section>
+
+<section>
+    <h2>Featured Projects</h2>
+    {% for project in collections.projects %}
+    <article>
+        <h3><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+        <p>{{ project.data.summary }}</p>
+    </article>
+    {% else %}
+    <p>No featured projects available yet.</p>
+    {% endfor %}
+</section>

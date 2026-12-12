@@ -1,29 +1,46 @@
-## SSG Exercise (Eleventy)
+## Portfolio Walkthrough
 
-The path to the SSG exercise folder is `ssg-exercise/` (with source templates in `ssg-exercise/src/` and configuration in `ssg-exercise/eleventy.config.js`)
-The two pages to preview are Home (`/index.html`) and About (`/about.html`).
-Read `ssg-exercise/README.md` for further instructions.
+**Question 1 — Visitor Task and Design Decisions**
 
-## `<fact-panel>` Design Note
+Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
 
-A visitor wants to read an interesting fact, and read another one when they are done. The visitor also wants choose if they want to read the fact by itself, or the fact with its source. They should be able to do all of that without the page reloading, and they should always be able to tell whether the panel is working, finished, or stuck.
+Who is your site for, and what is one task a visitor comes to do?
+- My site is for hiring managers
+- One task a visitor comes to do is to check my home page and projects page
+Starting at your deployed homepage, which links and controls would the visitor use?
+- The dark and light theme toggle button
+- The project links under the Featured Projects section
+Why did you place the Web Component where you did? How does it help with that task?
+- I placed the web component for my individual projects at the home page and the projects page because that is where people would expect to encounter them. It also makes the project details very easy to access. It helps with the task because it gets the visitor to the main content of the site sooner.
+Which files define the shared layout, page content, and component?
+- layout.njk, footer.njk, aand nav.njk define the shared layout
+- index.njk, about.njk, contact.njk, and projects.njk define the page content
+- The .md files in the src/projects/ folder define the component
+What does the generator produce at build time? What happens in the browser when the visitor uses the component?
+*What generator produces at build time: *
+- Produces rendered HTML pages
+- Collection index and detail pages
+- Copied static assets and scripts
 
-**Action** 
-Clicking the "Next fact" button inside `<fact-panel>` triggers a fetch request to the Useless Facts API throught `loadFact()`. After the click, `loadFact()` first returns early if a request is already running. Then it disables the button and sets the status line to "Loading a fact...". 
+*What happens in browser when component is used: *
+- Browser parses the static HTML page first, so navigation, project content, and any fallback markup inside or around the custom element are immediately available
+- Theme preferences are restored
+- JavaScript updates the component's state/attribute and sends an asynchronous fetch() request without reloading the page
 
-The component then sends a `GET` request with `fetch()` to `https://uselessfacts.jsph.pl/api/v2/facts/random`, asking for JSON. When it receives a response, it checks `response.ok`, parses the JSON, and confirms the `text` field is a non-empty string. Any problem throws an error, which jumps to the `catch` block. 
+**Question 2 — Testing and Failure Recovery**
+- **When the request succeeded:** On the deployed site, src/github-release-card.js verified response.ok, parsed the JSON response, cleared loading status, and safely updated the DOM with text/elements while respecting any saved display preference.
+- **When the request was blocked:** Blocking the GitHub release endpoint in DevTools triggered the !response.ok or network error path, clearing stale content, re-enabling the retry control, and displaying a clear error message inside an accessible status region.
+- **When unblocked and retried:** Unblocking the endpoint and activating the retry button via mouse or keyboard re-ran the fetch without a page reload and rendered the successful release data.
+- **With JavaScript disabled:** Visitors could still read static project details, the <noscript> message, and the fallback link inside <github-release-card> in src/_includes/project-detail.njk, and navigate across pages via standard links in nav.njk, footer.njk, and projects.njk.
 
-On success the component sets `factText.textContent` to the text from the random fact endpoint, and `factDetail.textContent` to the source. The status line then reads "Fact #[currIndex] loaded."
+**Question 3A — Technical Explanation**
+- When the HTML is generated: Detail pages under src/projects/ are generated at build time by Eleventy (npx @11ty/eleventy) using src/_includes/project-detail.njk and src/_includes/layout.njk to output static HTML files in _site/projects/<slug>/index.html.
+- What a visitor can read before JavaScript runs: Before JavaScript executes, visitors can read the shared navigation and footer, the project title, summary, and stack, the full rendered Markdown body ({{ content | safe }}), the link back to /projects/, and the fallback/noscript release markup.
+- Verification: Inspecting a detail page with JavaScript disabled in the browser or viewing the built _site/projects/<slug>/index.html file confirms the full article content and links are already present on initial load.
 
-Lastly, a `finally` block always re-enables the button, whether the request succeeded or failed. If the button had keyboard focus, focus is returned to it, since a disabled button loses focus.
-
-
-
-### What the visitor sees
- 
-- **While waiting:** the status line says "Loading a fact..." and the button is disabled so the request can't be sent twice. The previous fact stays on screen.
-- **On success:** the new fact and its source replace the old ones, and the status line shows "Fact #N". The status element has `role="status"` and `aria-live="polite"`, so screen readers announce each message without interrupting.
-- **On failure:** the previous fact stays visible, the status line says "Could not load a fact. Try again.", and the button label changes to "Try again". Pressing it repeats the same steps with no page reload. A successful retry replaces the error message with the new fact's status and restores the "Next fact" label. The rest of the portfolio keeps working throughout.
-
- 
-
+**Question 4B — Respond to a Changed Requirement**
+- Design decision: Make adding Markdown project entries straightforward for a teammate while catching missing required front matter at build time so incomplete cards or detail pages never ship.
+- Technical approach: Provide a src/projects/_TEMPLATE.md starter file and add a build-time check in eleventy.config.js that throws a clear error if an entry in collections.projects lacks required fields like title or summary.
+- What changes for the visitor and maintainer: Visitors see complete project cards and detail pages, while maintainers get immediate build errors pointing to missing front matter instead of silent rendering gaps.
+- Tradeoff: Failing the build on missing front matter prevents broken pages from deploying, at the cost of blocking builds until the author fixes the missing field.
+- How to test it: Add a temporary Markdown entry missing summary, run npx @11ty/eleventy to confirm the build fails with the validation error, then add summary and rebuild to verify the index and detail page generate cleanly.

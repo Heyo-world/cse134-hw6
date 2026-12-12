@@ -1,0 +1,25 @@
+---
+layout: layout.njk
+title: Projects
+permalink: /projects/
+---
+<hr>
+<h2>Banner here</h2>
+<hr>
+<h2>Featured Highlights</h2>
+{% for project in collections.projects %}
+<section>
+  <project-card>
+    <h3><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+    <p>{{ project.data.summary }}</p>
+    {% if project.data.stack %}
+      <p><small>Stack: {{ project.data.stack }}</small></p>
+    {% endif %}
+    <p><a href="{{ project.url }}">View project details &rarr;</a></p>
+  </project-card>
+</section>
+{% else %}
+<p>No projects yet.</p>
+{% endfor %}
+
+
